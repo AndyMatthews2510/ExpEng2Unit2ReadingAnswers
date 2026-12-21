@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convenience at a Cost: The Packaging Problem: Reading Guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f7f8;color:#1d2b33}
+header{background:#0d3b4f;color:#fff;padding:16px 24px}
+header h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0;opacity:.85}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1200px;margin:0 auto;padding:20px}
+#text{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;background:#fff;border-radius:10px;padding:20px}
+#text h2{font-size:1rem;margin:16px 0 4px}#text p{margin:0 0 12px}
+.s{border-radius:3px;background:linear-gradient(#ffe58a,#ffe58a) no-repeat 0 0/0% 100%;box-decoration-break:slice}
+.s.on{background-size:100% 100%;transition:background-size 1s ease}
+.card{background:#fff;border-radius:10px;padding:18px;margin-bottom:14px;border:2px solid transparent}
+.card.active{border-color:#e0a800}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+label{display:flex;gap:10px;padding:7px 10px;border:1px solid #d5dce0;border-radius:8px;margin:6px 0;cursor:pointer}
+label.right{background:#e2f4e6;border-color:#2e8b47}label.wrong{background:#fdeaea;border-color:#c0392b}
+.fb{margin-top:10px;border-top:1px solid #e3e7ea;padding-top:10px}.fb p{margin:6px 0}
+button{font:inherit;border:0;border-radius:8px;padding:9px 16px;background:#0d3b4f;color:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button.alt{background:#e0a800;color:#1d2b33}
+#bar{position:sticky;bottom:0;background:#f6f7f8;padding:10px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:12px}#text{max-height:45vh;top:0;z-index:2;box-shadow:0 4px 10px #0002}}
+@media(prefers-reduced-motion:reduce){.s.on{transition:none}}
+
+textarea{width:100%;font:inherit;padding:8px;border:1px solid #d5dce0;border-radius:8px}h3.act{margin:18px 0 8px}
+</style>
+</head>
+<body>
+<header><p><a href="index.html" style="color:#fff">← Home</a></p><h1>Convenience at a Cost: The Packaging Problem</h1>
+<p>Experiential English II · Unit 2 · Reading Text 1. Complete all the tasks, then check your answers.</p></header>
+<main>
+<article id="text" aria-label="Reading text"></article>
+<form id="quiz"><div id="cards"></div>
+<div id="bar"><button id="check" disabled>Check answers</button><button type="button" id="again" class="alt" hidden>Try again</button><strong id="status" role="status"></strong></div></form>
+</main>
+<script>
+const D={"P": [[null, 1, ["With just a few taps on a smartphone, a hot meal can be delivered to your door within minutes.", "Food delivery apps have transformed the way people eat, but this convenience comes with consequences.", "Behind every delivered meal lies a growing pile of packaging waste — and increasingly, that waste is being scrutinised."]], [null, 2, ["Because meals must survive a journey through traffic and weather, food is typically packed in multiple layers: plastic containers, foil linings, paper bags, and plastic cutlery, all sealed with tape or plastic wrap.", "As a result, a single order can generate far more waste than the same meal eaten in a restaurant.", "Since much of this packaging is designed for single use, it is usually discarded within minutes of the food being unwrapped.", "Consequently, cities with high delivery volumes have reported sharp increases in plastic waste sent to landfills."]], [null, 3, ["The problem is worsened by the fact that food-soiled packaging is often difficult to recycle.", "Grease-stained boxes and containers contaminated with sauce are frequently rejected by recycling facilities, so they end up being incinerated in waste-burning facilities or buried instead.", "Due to contamination, even packaging that is technically recyclable often isn't recycled in practice."]], [null, 4, ["However, solutions are being explored across the industry.", "Some delivery platforms have begun offering the option of “no cutlery” by default, so unnecessary plastic is not automatically included with every order.", "Compostable packaging, made from plant-based materials, is increasingly being used by environmentally conscious restaurants.", "In several cities, reusable container schemes have even been piloted, whereby customers return washable containers to be reused for future orders, rather than throwing them away."]], [null, 5, ["Still, questions remain.", "Are compostable containers really composted, or do they end up in landfills like everything else?", "Do reusable container schemes actually reduce waste, or do they create new logistical problems?", "Claims made by companies and products aren't always easy to verify from the outside — sometimes the only way to know is to test them yourself, or listen to someone who already has."]]], "Q": [{"act": "Reading Activity 1: Choose the best answer", "q": "What is the passage mainly about?", "o": ["Why restaurants should stop offering delivery", "Why food delivery apps are the most convenient way to eat", "How compostable packaging has solved food waste problems", "The environmental cost of delivery packaging, and possible solutions"], "a": 3, "ev": ["2", "3", "11"], "why": "The passage first explains the waste problem (sentences 2–10), then solutions and open questions (11–18).", "no": {"0": "The writer never says restaurants should stop delivering.", "1": "Convenience is mentioned, but only to introduce its consequences.", "2": "Compostable packaging is one solution, and sentence 16 questions whether it works."}}, {"act": "Reading Activity 1: Choose the best answer", "q": "What is the main reason most delivery packaging is discarded so quickly?", "o": ["It is designed to be used only once.", "It becomes unsafe to reuse after transport.", "Restaurants replace it with recyclable packaging.", "Customers are required to throw it away after delivery."], "a": 0, "ev": ["6"], "why": "“Designed for single use” means designed to be used only once. “Since” introduces the reason.", "no": {"1": "The text says nothing about safety.", "2": "The text does not say restaurants replace the packaging.", "3": "There is no rule in the text that makes customers throw it away."}}, {"act": "Reading Activity 1: Choose the best answer", "q": "Why is food-soiled packaging hard to recycle?", "o": ["Most cities do not have sufficient recycling facilities.", "It is made from materials that cannot legally be recycled.", "Grease and sauce contamination cause recycling facilities to reject it.", "Customers rarely separate packaging materials before throwing them away."], "a": 2, "ev": ["9", "10"], "why": "Sentence 9 says grease and sauce cause recycling facilities to reject containers.", "no": {"0": "The text does not discuss the number of facilities.", "1": "No law is mentioned. Sentence 10 says some of it is technically recyclable.", "3": "Separating materials is not mentioned."}}, {"act": "Reading Activity 1: Choose the best answer", "q": "Which solution is mentioned in the passage?", "o": ["A fee for using plastic cutlery", "Reusable container schemes", "The mandatory return of reusable containers", "Regulations requiring the use of only plant-based materials"], "a": 1, "ev": ["14"], "why": "Sentence 14 describes reusable container schemes tried in several cities.", "no": {"0": "Sentence 12 mentions “no cutlery” by default, not a fee.", "2": "The schemes have been piloted. The text does not say returns are compulsory.", "3": "Restaurants are using plant-based packaging, but no regulation requires it."}}, {"act": "Reading Activity 1: Choose the best answer", "q": "What can be inferred about the author’s view of new packaging solutions?", "o": ["They cause more harm than plastic packaging.", "They have completely solved the waste problem.", "They seem promising, but their real impact is still unclear.", "The author accepts all company claims without question."], "a": 2, "ev": ["11", "15", "16", "17", "18"], "why": "The writer presents solutions, then says “questions remain” and that claims are not always easy to verify.", "no": {"0": "The writer never says the solutions are worse than plastic.", "1": "“Still, questions remain” shows the problem is not solved.", "3": "Sentence 18 shows the writer is cautious about claims."}}, {"act": "Reading Activity 1: Choose the best answer", "q": "The word “contamination” (sentence 10) most likely means …", "o": ["pollution", "disruption", "restoration", "purification"], "a": 0, "ev": ["9", "10"], "why": "Sentence 9 gives the clue: containers are “contaminated with sauce”, so they are made dirty.", "no": {"1": "Disruption means an interruption.", "2": "Restoration means returning something to its earlier condition.", "3": "Purification means making something clean, which is the opposite."}}, {"act": "Reading Activity 2: Greener delivery apps", "q": "Suggest one feature that would make food delivery apps greener. Which problem in the passage does it address?", "model": "Many answers are possible. Sample: The app could let customers choose a reusable container and arrange for it to be collected with their next order. This addresses single-use design, so less packaging would be thrown away.", "ev": ["6", "14"]}]}, L="ABCDEF";
+const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
+const text=document.getElementById("text"),cards=document.getElementById("cards"),quiz=document.getElementById("quiz");
+const check=document.getElementById("check"),again=document.getElementById("again"),statusEl=document.getElementById("status");
+let num=0;D.P.forEach(([head,n,ss])=>{if(head)text.append(el("h2",head));const p=el("p");p.append(el("b","["+n+"] "));
+ ss.forEach(s=>{const k=++num,x=el("span","("+k+") "+s,"s");x.id="s"+k;p.append(x," ")});text.append(p)});
+function show(i){
+ document.querySelectorAll(".s.on").forEach(s=>s.classList.remove("on"));
+ cards.querySelectorAll(".card").forEach((c,j)=>c.classList.toggle("active",i===j));
+ const spans=D.Q[i].ev.map(id=>document.getElementById("s"+id));
+ void text.offsetWidth; spans.forEach(s=>s.classList.add("on"));
+ const t=spans[0].getBoundingClientRect().top-text.getBoundingClientRect().top;
+ text.scrollBy({top:t-40,behavior:"smooth"});
+ if(matchMedia("(max-width:800px)").matches)text.scrollIntoView({block:"start",behavior:"smooth"});
+}
+function build(){
+ cards.textContent="";let act="";
+ D.Q.forEach((q,i)=>{if(q.act!==act){act=q.act;cards.append(el("h3",act,"act"))}
+  const c=el("section","","card"),f=el("fieldset");f.append(el("legend",q.q));
+  if(q.o)q.o.forEach((o,j)=>{const l=el("label"),r=el("input");r.type="radio";r.name="q"+i;r.value=j;l.append(r,el("span",L[j]+". "+o));f.append(l)});
+  else{const t=el("textarea");t.rows=2;t.name="q"+i;t.placeholder="Type your answer";t.setAttribute("aria-label",q.q);f.append(t)}
+  c.append(f);cards.append(c)});
+ check.disabled=true;check.hidden=false;again.hidden=true;update();
+ document.querySelectorAll(".s.on").forEach(s=>s.classList.remove("on"));
+}
+const cardList=()=>[...cards.querySelectorAll(".card")];
+function update(){const n=quiz.querySelectorAll("input:checked").length+[...quiz.querySelectorAll("textarea")].filter(t=>t.value.trim()).length;check.disabled=n<D.Q.length;statusEl.textContent=n+" of "+D.Q.length+" completed"}
+quiz.addEventListener("input",update);
+quiz.addEventListener("submit",e=>{e.preventDefault();let score=0,total=0;
+ D.Q.forEach((q,i)=>{const c=cardList()[i];const fb=el("div","","fb");const add=(h,t)=>{const p=el("p");p.append(el("b",h+" "),t);fb.append(p)};
+  if(q.o){total++;const radios=[...c.querySelectorAll("input")],pick=+radios.find(r=>r.checked).value;
+   radios.forEach(r=>r.disabled=true);radios[q.a].parentNode.classList.add("right");
+   if(pick===q.a){score++;add("Correct.","")}else{radios[pick].parentNode.classList.add("wrong");add("Not "+L[pick]+".",q.no[pick])}
+   add("Answer "+L[q.a]+":",q.why);
+   const d=el("details");d.append(el("summary","Why the other options are wrong"));
+   Object.entries(q.no).forEach(([k,v])=>{const p=el("p");p.append(el("b",L[k]+": "),v);d.append(p)});fb.append(d)}
+  else{c.querySelector("textarea").readOnly=true;add("Model answer:",q.model);add("Compare:","Did you include the same main points? Your wording can be different.")}
+  const b=el("button","Show me in the text","alt");b.type="button";b.onclick=()=>show(i);fb.append(b);c.append(fb)});
+ check.hidden=true;again.hidden=false;statusEl.textContent="Multiple-choice score: "+score+" / "+total;
+ cards.scrollIntoView({behavior:"smooth"});
+});
+again.onclick=()=>{build();scrollTo({top:0,behavior:"smooth"})};
+build();
+</script>
+</body>
+</html>
